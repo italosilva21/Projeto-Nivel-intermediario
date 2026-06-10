@@ -1,0 +1,349 @@
+{
+  "name": "IINCRICOES CURSO",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "inscricoes_curso",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -176,
+        0
+      ],
+      "id": "8fd2984b-6835-4a9e-a2a7-63bbca6415ed",
+      "name": "Webhook",
+      "webhookId": "2543e17a-0fb8-421d-833a-1858a6c2b5d8"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9dfe26f3-5363-4290-834d-5dcdbc1746af",
+              "leftValue": "={{ $json.body.nome }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "06c3cc4b-56ec-4d3b-ac7f-1b4b7653680f",
+              "leftValue": "={{ $json.body.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "6ed4618b-2130-44ce-af88-e1f19151b086",
+              "leftValue": "={{ $json.body.curso }} ",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        48,
+        0
+      ],
+      "id": "bee6ab5c-ca90-421b-8e3c-e9f4077a95fa",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1zL-8tgLARXNEmH18K_B9OkOnFzn_HG9mbrgI1ckA8QY",
+          "mode": "list",
+          "cachedResultName": "inscricoes_curso",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zL-8tgLARXNEmH18K_B9OkOnFzn_HG9mbrgI1ckA8QY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zL-8tgLARXNEmH18K_B9OkOnFzn_HG9mbrgI1ckA8QY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "NOME",
+              "displayName": "NOME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "EMAIL",
+              "displayName": "EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CURSO ",
+              "displayName": "CURSO ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "DATA",
+              "displayName": "DATA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        512,
+        -112
+      ],
+      "id": "063c227b-114a-4d10-a7a9-f417c67a631d",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XKON2brr9CQXzMPs",
+          "name": "Italo Silva"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.email }}",
+        "subject": "=Inscrição confirmada — {{ $('Webhook').item.json.body.curso }}",
+        "message": "=Olá {{ $('Webhook').item.json.body.nome }}, sua inscrição no curso {{ $('Webhook').item.json.body.curso }} foi confirmada!",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        720,
+        -112
+      ],
+      "id": "5e6d9601-3ec8-4021-a075-9f99c08e2ca3",
+      "name": "Send a message",
+      "webhookId": "35a66f51-0ba7-44b0-a486-6210727fd54f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9LLc6fimcW3YtpUb",
+          "name": "Italo Silva 2 kkk"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "971e3701-3803-4d9a-8ab5-fcb04a3f99ed",
+              "name": "status",
+              "value": "erro",
+              "type": "string"
+            },
+            {
+              "id": "2b1c145b-27de-4d14-b563-3cca71c30f0b",
+              "name": " mensagem  ",
+              "value": "Campos obrigatórios ausentes: nome, email e curso",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        304,
+        80
+      ],
+      "id": "b5c9ee91-909a-4b91-95a7-cfe116336d3e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7a0f064c-9ea5-4070-b98c-107ccfd835c9",
+              "name": "data",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "72da4c5c-adb1-42cf-b411-72b8874c9659",
+              "name": "nome",
+              "value": "={{ $('Webhook').item.json.body.nome }}",
+              "type": "string"
+            },
+            {
+              "id": "0789f0f2-ac91-40d3-aaeb-d35f9da9c623",
+              "name": "email",
+              "value": "={{ $('Webhook').item.json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "b64fe357-b63c-46ea-ac60-43b2b9b5913e",
+              "name": "curso",
+              "value": "={{ $('Webhook').item.json.body.curso }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        304,
+        -112
+      ],
+      "id": "aaeccf0e-d125-4d5b-b15a-ba841ac53b6f",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "sendTo": "italosilva2134589@gmail.com",
+        "subject": "⚠️ Erro — Inscrição com dados incompletos",
+        "message": "Uma inscrição chegou com dados faltando. Verifique o formulário!",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        512,
+        80
+      ],
+      "id": "988005e0-b51d-4d09-b7b1-448892130c22",
+      "name": "mensagem-erro",
+      "webhookId": "784f3366-7329-49c8-83f0-ce6c334873c6",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9LLc6fimcW3YtpUb",
+          "name": "Italo Silva 2 kkk"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "mensagem-erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "errorWorkflow": "4xWgygtCaPZq9J9M"
+  },
+  "versionId": "55b2460d-6566-4666-9af0-849d9cf8dbc4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "98a7f76cbff973591af08e09b5be2fed14b55b37d878782c0638229a94477203"
+  },
+  "id": "HRIjrfIi7TWCAdLd",
+  "tags": []
+}
